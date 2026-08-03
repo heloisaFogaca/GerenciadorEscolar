@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @Entity
 public class Disciplina {
     @Id
-    @GeneratedValue(strategy = GenerationType.TABLE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nome;
     private double cargaHoraria;

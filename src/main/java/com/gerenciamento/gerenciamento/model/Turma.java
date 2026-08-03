@@ -14,7 +14,7 @@ import java.util.Collection;
 @AllArgsConstructor
 public class Turma {
     @Id
-    @GeneratedValue(strategy = GenerationType.TABLE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  int id;
     private String nome;
 

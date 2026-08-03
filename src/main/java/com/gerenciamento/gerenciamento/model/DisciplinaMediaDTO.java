@@ -5,11 +5,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class DisciplinaMediaDTO {
 
-//    private Aluno aluno;
     private Integer aluno_id;
     private String aluno_nome;
     private Double media;
