@@ -49,6 +49,10 @@ src/main/java/com/gerenciamento/gerenciamento
 └── model           # entidades e DTOs
 ```
 
+## Respostas de erro
+
+Buscar um registro por um id que não existe responde `404 Not Found`.
+
 ## Como rodar
 
 Pré-requisitos: Java 17 (o Maven Wrapper já vem no projeto).
