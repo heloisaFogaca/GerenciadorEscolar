@@ -53,21 +53,17 @@ src/main/java/com/gerenciamento/gerenciamento
 
 Pré-requisitos: Java 17 (o Maven Wrapper já vem no projeto).
 
-Se você tiver Docker, dá para subir o MySQL com um comando:
-
-```bash
-docker compose up -d
-```
-
-Depois, rode a aplicação:
-
 ```bash
 ./mvnw spring-boot:run
 ```
 
 A API sobe em `http://localhost:8080`. O console do H2 fica em `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:projetodb`, usuário `sa`).
 
-Para usar as procedures e triggers, é preciso um MySQL local com o banco `gerenciamentoescolar`.
+Para usar as procedures e triggers, é preciso um MySQL local com o banco `gerenciamentoescolar`. Se você tiver Docker, ele sobe com:
+
+```bash
+docker compose up -d
+```
 
 ---
 
