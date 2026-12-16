@@ -1,5 +1,6 @@
 package com.gerenciamento.gerenciamento.Service;
 
+import com.gerenciamento.gerenciamento.exception.RecursoNaoEncontradoException;
 import com.gerenciamento.gerenciamento.model.Aluno;
 import com.gerenciamento.gerenciamento.model.Professor;
 import com.gerenciamento.gerenciamento.model.Usuario;
@@ -23,7 +24,8 @@ public class ProfessorService {
     }
 
     public Professor buscarUsuario(Integer id){
-        return professorRepository.findById(id).get();
+        return professorRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Professor " + id + " não encontrado"));
     }
 
     public Collection<Professor> buscarTodos(){

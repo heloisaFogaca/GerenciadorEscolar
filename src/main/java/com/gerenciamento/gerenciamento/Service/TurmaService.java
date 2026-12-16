@@ -1,5 +1,6 @@
 package com.gerenciamento.gerenciamento.Service;
 
+import com.gerenciamento.gerenciamento.exception.RecursoNaoEncontradoException;
 import com.gerenciamento.gerenciamento.model.Disciplina;
 import com.gerenciamento.gerenciamento.model.Turma;
 import com.gerenciamento.gerenciamento.repository.DisciplinaRepository;
@@ -21,7 +22,8 @@ public class TurmaService {
     }
 
     public Turma buscarTurma(Integer id) {
-        return turmaRepository.findById(id).get();
+        return turmaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Turma " + id + " não encontrada"));
     }
 
     public Collection buscarTodos() {

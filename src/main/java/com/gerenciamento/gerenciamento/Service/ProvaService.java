@@ -1,5 +1,6 @@
 package com.gerenciamento.gerenciamento.Service;
 
+import com.gerenciamento.gerenciamento.exception.RecursoNaoEncontradoException;
 import com.gerenciamento.gerenciamento.model.Disciplina;
 import com.gerenciamento.gerenciamento.model.Prova;
 import com.gerenciamento.gerenciamento.model.Turma;
@@ -22,7 +23,8 @@ public class ProvaService {
     }
 
     public Prova buscarProva(Integer id) {
-       return provaRepository.findById(id).get();
+       return provaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Prova " + id + " não encontrada"));
     }
 
     public Collection buscarTodos() {

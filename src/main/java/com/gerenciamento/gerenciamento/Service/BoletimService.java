@@ -1,5 +1,6 @@
 package com.gerenciamento.gerenciamento.Service;
 
+import com.gerenciamento.gerenciamento.exception.RecursoNaoEncontradoException;
 import com.gerenciamento.gerenciamento.Service.BancoDeDados.ProcedureService;
 import com.gerenciamento.gerenciamento.model.*;
 import com.gerenciamento.gerenciamento.repository.BoletimRepository;
@@ -41,7 +42,8 @@ public class BoletimService {
 
         }
         public Boletim buscar(ChaveBoletim chaveBoletim) {
-            return boletimRepository.findById(chaveBoletim).get();
+            return boletimRepository.findById(chaveBoletim)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Boletim não encontrado"));
         }
 
         public Collection buscarTodos() {

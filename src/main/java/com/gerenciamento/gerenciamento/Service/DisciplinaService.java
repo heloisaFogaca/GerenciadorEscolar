@@ -1,5 +1,6 @@
 package com.gerenciamento.gerenciamento.Service;
 
+import com.gerenciamento.gerenciamento.exception.RecursoNaoEncontradoException;
 import com.gerenciamento.gerenciamento.model.Disciplina;
 import com.gerenciamento.gerenciamento.repository.DisciplinaRepository;
 import lombok.AllArgsConstructor;
@@ -19,7 +20,8 @@ public class DisciplinaService {
     }
 
     public Disciplina buscarDisciplina(Integer id) {
-        return disciplinaRepository.findById(id).get();
+        return disciplinaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Disciplina " + id + " não encontrada"));
     }
 
     public Collection buscarTodos() {
