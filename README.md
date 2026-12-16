@@ -53,6 +53,14 @@ src/main/java/com/gerenciamento/gerenciamento
 
 Pré-requisitos: Java 17 (o Maven Wrapper já vem no projeto).
 
+Se você tiver Docker, dá para subir o MySQL com um comando:
+
+```bash
+docker compose up -d
+```
+
+Depois, rode a aplicação:
+
 ```bash
 ./mvnw spring-boot:run
 ```
